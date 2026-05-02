@@ -11,6 +11,8 @@ app.use(express.json());
 
 // routes
 app.use("/api/auth", require("./router/auth"));
+app.use("/api/health", require("./router/health.js"));
+
 
 // ping test
 app.get("/", (req, res) => {

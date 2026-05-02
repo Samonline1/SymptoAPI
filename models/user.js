@@ -18,7 +18,7 @@ const user = mongoose.Schema({
 
     monthlyLimit: {
         type: Number,
-        default: 1000
+        default: 3
     },
 
     usageCount: {
