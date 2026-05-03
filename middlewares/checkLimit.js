@@ -1,13 +1,21 @@
+// Middleware
 const checkLimit = (req, res, next) => {
+
+  // User read
+  const user = req.user;
 
     // console.log(req.user);
     
-  if (req.user.usageCount >= req.user.monthlyLimit) {
-    return res.status(429).json({ error: 'Limit exceeded' });
+  // Limit check
+  if (user.usageCount >= user.monthlyLimit) {
+    return res.status(429).json({ error: 'Monthly Limit exceeded' });
   } else{
-    console.log("limit not exceedd");
+    // Balance log
+    console.log('Remaining:', user.monthlyLimit - user.usageCount);
   }
+  // Continue flow
   next();
 };
 
+// Export
 module.exports = {checkLimit}
