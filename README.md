@@ -2,6 +2,14 @@
 
 A lightweight health search API that lets users register for an API key and search diseases by symptoms with usage tracking and monthly request limits.
 
+## 🌐 Live API
+
+Use this deployed base URL for requests:
+
+```txt
+https://symptoapi-b6w8.onrender.com
+```
+
 
 ## 🎯 Problem Statement
 
@@ -100,7 +108,7 @@ API running...
 ### Register user
 
 ```http
-POST /api/auth/register
+POST https://symptoapi-b6w8.onrender.com/api/auth/register
 Content-Type: application/json
 
 {
@@ -111,7 +119,7 @@ Content-Type: application/json
 ### Search symptoms
 
 ```http
-POST /api/health/symptoms?keywords=fever,cough
+POST https://symptoapi-b6w8.onrender.com/api/health/symptoms?keywords=fever,cough
 x-api-key: YOUR_API_KEY
 ```
 
@@ -211,7 +219,7 @@ node index.js
 
 - register a user
 - copy the returned API key
-- call `/api/health/symptoms?keywords=...`
+- call `https://symptoapi-b6w8.onrender.com/api/health/symptoms?keywords=...`
 - pass the key in `x-api-key`
 
 ## 📈 Future Improvements

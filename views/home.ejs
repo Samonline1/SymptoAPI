@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sympto API Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-stone-100 text-stone-900">
+    <main class="mx-auto max-w-4xl px-3 py-4 sm:px-5 sm:py-8">
+      <section class="border border-stone-400 bg-stone-50 p-4 sm:p-8">
+        <p class="text-xs uppercase tracking-[0.2em] text-stone-600">Sympto API</p>
+        <h1 class="mt-3 text-2xl font-serif leading-tight sm:text-4xl">A simple guide to using the API</h1>
+        <p class="mt-4 max-w-2xl text-sm leading-6 text-stone-700 sm:text-base sm:leading-7">
+          Sympto API helps you register for an API key and search health-related records using keywords.
+          This page works like a small handbook: what the API does, how to call it, and what kind of output it returns.
+        </p>
+      </section>
+
+      <section class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div class="border border-stone-400 bg-stone-50 p-4 sm:p-5">
+          <p class="text-sm font-semibold">Base URL</p>
+          <p class="mt-3 break-all border border-stone-300 bg-white p-3 font-mono text-xs leading-6 sm:text-sm">
+            https://symptoapi-b6w8.onrender.com
+          </p>
+        </div>
+        <div class="border border-stone-400 bg-stone-50 p-4 sm:p-5">
+          <p class="text-sm font-semibold">Required Header</p>
+          <p class="mt-3 break-all border border-stone-300 bg-white p-3 font-mono text-xs leading-6 sm:text-sm">
+            x-api-key: YOUR_API_KEY
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-4 border border-stone-400 bg-stone-50 p-4 sm:p-8">
+        <h2 class="text-xl font-serif sm:text-2xl">How to use it</h2>
+        <div class="mt-4 grid gap-4 md:grid-cols-2">
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">Step 1</p>
+            <p class="mt-2 text-sm leading-6 text-stone-700">
+              Register with your email using the auth endpoint and receive an API key.
+            </p>
+          </div>
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">Step 2</p>
+            <p class="mt-2 text-sm leading-6 text-stone-700">
+              Save the key and send it in the <span class="font-mono">x-api-key</span> header.
+            </p>
+          </div>
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">Step 3</p>
+            <p class="mt-2 text-sm leading-6 text-stone-700">
+              Call the symptoms or deficiency endpoint with comma-separated keywords.
+            </p>
+          </div>
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">Step 4</p>
+            <p class="mt-2 text-sm leading-6 text-stone-700">
+              Read the JSON response and use the returned records from the <span class="font-mono">data</span> array.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-4 border border-stone-400 bg-stone-50 p-4 sm:p-8">
+        <h2 class="text-xl font-serif sm:text-2xl">Endpoints</h2>
+        <div class="mt-5 space-y-4">
+          <article class="border border-stone-300 bg-white p-4">
+            <p class="break-words font-mono text-xs leading-6 sm:text-sm">POST /api/auth/register</p>
+            <p class="mt-3 text-sm leading-6 text-stone-700">
+              Register a user with an email address. If the email already exists, the same API key is returned.
+            </p>
+            <div class="mt-4 grid gap-4 xl:grid-cols-2">
+              <div>
+                <p class="mb-2 text-sm font-semibold">Request Body</p>
+                <pre class="overflow-x-auto whitespace-pre-wrap break-words border border-stone-300 bg-stone-50 p-3 text-xs leading-6 sm:text-sm"><code>{
+  "email": "demo@example.com"
+}</code></pre>
+              </div>
+              <div>
+                <p class="mb-2 text-sm font-semibold">Output</p>
+                <pre class="overflow-x-auto whitespace-pre-wrap break-words border border-stone-300 bg-stone-50 p-3 text-xs leading-6 sm:text-sm"><code>{
+  "success": true,
+  "message": "User created successfully",
+  "apiKey": "your_generated_api_key"
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="border border-stone-300 bg-white p-4">
+            <p class="break-words font-mono text-xs leading-6 sm:text-sm">POST /api/health/symptoms?keywords=fever,cough</p>
+            <p class="mt-3 text-sm leading-6 text-stone-700">
+              Search diseases using symptom keywords. This route requires the <span class="font-mono">x-api-key</span> header.
+            </p>
+            <div class="mt-4 grid gap-4 xl:grid-cols-2">
+              <div>
+                <p class="mb-2 text-sm font-semibold">Header</p>
+                <pre class="overflow-x-auto whitespace-pre-wrap break-words border border-stone-300 bg-stone-50 p-3 text-xs leading-6 sm:text-sm"><code>x-api-key: YOUR_API_KEY</code></pre>
+              </div>
+              <div>
+                <p class="mb-2 text-sm font-semibold">Output</p>
+                <pre class="overflow-x-auto whitespace-pre-wrap break-words border border-stone-300 bg-stone-50 p-3 text-xs leading-6 sm:text-sm"><code>{
+  "success": true,
+  "count": 1,
+  "data": [
+    {
+      "id": 1,
+      "name": "Type 2 Diabetes"
+    }
+  ]
+}</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="border border-stone-300 bg-white p-4">
+            <p class="break-words font-mono text-xs leading-6 sm:text-sm">POST /api/health/deficiency?keywords=iron,vitamin</p>
+            <p class="mt-3 text-sm leading-6 text-stone-700">
+              Search deficiency records by keywords. This route also requires the <span class="font-mono">x-api-key</span> header.
+            </p>
+            <div class="mt-4 grid gap-4 xl:grid-cols-2">
+              <div>
+                <p class="mb-2 text-sm font-semibold">Header</p>
+                <pre class="overflow-x-auto whitespace-pre-wrap break-words border border-stone-300 bg-stone-50 p-3 text-xs leading-6 sm:text-sm"><code>x-api-key: YOUR_API_KEY</code></pre>
+              </div>
+              <div>
+                <p class="mb-2 text-sm font-semibold">Output</p>
+                <pre class="overflow-x-auto whitespace-pre-wrap break-words border border-stone-300 bg-stone-50 p-3 text-xs leading-6 sm:text-sm"><code>{
+  "success": true,
+  "count": 1,
+  "data": [
+    {
+      "name": "Iron Deficiency"
+    }
+  ]
+}</code></pre>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="border border-stone-400 bg-stone-50 p-4 sm:p-6">
+          <h2 class="text-xl font-serif sm:text-2xl">Quick example</h2>
+          <pre class="mt-4 overflow-x-auto whitespace-pre-wrap break-words border border-stone-300 bg-white p-3 text-xs leading-6 sm:text-sm"><code>POST https://symptoapi-b6w8.onrender.com/api/health/symptoms?keywords=fever,cough
+x-api-key: YOUR_API_KEY</code></pre>
+        </div>
+        <div class="border border-stone-400 bg-stone-50 p-4 sm:p-6">
+          <h2 class="text-xl font-serif sm:text-2xl">What you get</h2>
+          <p class="mt-3 text-sm leading-6 text-stone-700 sm:leading-7">
+            Successful responses return JSON with fields like <span class="font-mono">success</span>,
+            <span class="font-mono">count</span>, and <span class="font-mono">data</span>. Error responses return a message describing what went wrong.
+          </p>
+        </div>
+      </section>
+
+      <section class="mt-4 border border-stone-400 bg-stone-50 p-4 sm:p-8">
+        <h2 class="text-xl font-serif sm:text-2xl">Common errors</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">400</p>
+            <pre class="mt-2 overflow-x-auto whitespace-pre-wrap break-words text-xs leading-6 sm:text-sm"><code>{
+  "error": "keywords query param is required"
+}</code></pre>
+          </div>
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">401</p>
+            <pre class="mt-2 overflow-x-auto whitespace-pre-wrap break-words text-xs leading-6 sm:text-sm"><code>{
+  "error": "API key is required"
+}</code></pre>
+          </div>
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">404</p>
+            <pre class="mt-2 overflow-x-auto whitespace-pre-wrap break-words text-xs leading-6 sm:text-sm"><code>{
+  "success": false,
+  "message": "No matching disease/symptoms found"
+}</code></pre>
+          </div>
+          <div class="border border-stone-300 bg-white p-4">
+            <p class="text-sm font-semibold">429</p>
+            <pre class="mt-2 overflow-x-auto whitespace-pre-wrap break-words text-xs leading-6 sm:text-sm"><code>{
+  "error": "Monthly API limit exceeded"
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

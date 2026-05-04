@@ -10,6 +10,10 @@ const app = express();
 // DB connect
 connectDB();
 
+// View engine
+app.set("view engine", "ejs");
+app.set("views", "views");
+
 // Body parser
 app.use(express.json());
 
@@ -20,7 +24,7 @@ app.use("/api/health", require("./router/health.js"));
 
 // Root route
 app.get("/", (req, res) => {
-  res.send("API running...");
+  res.render("home");
 });
 
 // Server start
